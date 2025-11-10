@@ -1,0 +1,34 @@
+# Environment variables
+.env
+deploy/env.hlas
+.cursor/
+# Python cache
+__pycache__/
+*.pyc
+
+# Log files
+logs/
+*.log
+
+# Admin specific debug data
+Admin/debug_chunks/
+
+# VSCode settings
+.vscode/
+
+**/venv
+
+.git
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+.env
+.logs
+.idea
+.vscode
+dist
+build
+node_modules
+tests
+__tests__

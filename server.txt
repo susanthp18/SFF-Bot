@@ -1,0 +1,760 @@
+(bot) hlasuser@HLAS:~/HLAS_Insurance_Bot$ python3 -m uvicorn hlas.src.hlas.main:app --host 0.0.0.0 --port 8000 --reload
+INFO:     Will watch for changes in these directories: ['/home/hlasuser/HLAS_Insurance_Bot']
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     Started reloader process [34222] using WatchFiles
+2025-11-04 18:27:30 - hlas.src.hlas.redis_utils - INFO - Redis connected: redis://127.0.0.1:6379/0
+2025-11-04 18:27:30 - hlas.src.hlas.llm - INFO - Initializing LLM and embedding models...
+2025-11-04 18:27:30 - hlas.src.hlas.llm - INFO - Azure LLM initialized successfully.
+2025-11-04 18:27:30 - hlas.src.hlas.llm - INFO - Azure Response LLM (gpt-4.1-mini) initialized successfully.
+2025-11-04 18:27:30 - hlas.src.hlas.llm - INFO - Azure Embeddings initialized successfully.
+2025-11-04 18:27:30 - hlas.src.hlas.config_loader - INFO - ConfigLoader: Loaded agents.yaml - 10 agents defined
+2025-11-04 18:27:30 - hlas.src.hlas.config_loader - INFO - ConfigLoader: Loaded tasks.yaml - 10 tasks defined
+2025-11-04 18:27:31 - hlas.src.hlas.flow - INFO - Flow.__init__: RecFlow imported successfully
+2025-11-04 18:27:31 - hlas.src.hlas.session - INFO - Session cache initialized (Redis-only session management)
+2025-11-04 18:27:31 - hlas.src.hlas.main - INFO - Application startup: FastAPI app created. LLMs are pre-initialized via hlas.llm import.
+INFO:     Started server process [34224]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     173.252.107.16:0 - "POST /meta-whatsapp HTTP/1.1" 200 OK
+2025-11-04 18:28:09 - hlas.src.hlas.session - INFO - Loaded session whatsapp_919655282324 from cache.
+2025-11-04 18:28:09 - hlas.src.hlas.utils.whatsapp_handler - INFO - Processing message from 919655282324: Hi...
+2025-11-04 18:28:09 - hlas.src.hlas.utils.whatsapp_handler - INFO - WhatsApp handler: Received 'hi' greeting - resetting session before processing
+2025-11-04 18:28:09 - hlas.src.hlas.session - INFO - Reset session state for whatsapp_919655282324 with fresh history.
+2025-11-04 18:28:09 - hlas.src.hlas.utils.whatsapp_handler - INFO - WhatsApp handler: Responding with time-based greeting
+2025-11-04 18:28:10,681 - httpx - INFO - HTTP Request: POST https://graph.facebook.com/v18.0/788312047688093/messages "HTTP/1.1 200 OK"
+2025-11-04 18:28:10 - hlas.src.hlas.utils.whatsapp_handler - INFO - Message sent successfully to 919655282324. Response: {'messaging_product': 'whatsapp', 'contacts': [{'input': '919655282324', 'wa_id': '919655282324'}], 'messages': [{'id': 'wamid.HBgMOTE5NjU1MjgyMzI0FQIAERgSNDEwMkRBREYzNEQyRUI4NEZFAA=='}]}
+2025-11-04 18:28:10 - hlas.src.hlas.session - INFO - Loaded session whatsapp_919655282324 from cache.
+2025-11-04 18:28:12 - hlas.src.hlas.utils.whatsapp_handler - INFO - Received 'sent' status update for 919655282324. Ignoring.
+INFO:     173.252.107.2:0 - "POST /meta-whatsapp HTTP/1.1" 200 OK
+2025-11-04 18:28:12 - hlas.src.hlas.utils.whatsapp_handler - INFO - Received 'read' status update for 919655282324. Ignoring.
+INFO:     173.252.95.14:0 - "POST /meta-whatsapp HTTP/1.1" 200 OK
+INFO:     173.252.107.113:0 - "POST /meta-whatsapp HTTP/1.1" 200 OK
+2025-11-04 18:28:18 - hlas.src.hlas.session - INFO - Loaded session whatsapp_919655282324 from cache.
+2025-11-04 18:28:18 - hlas.src.hlas.utils.whatsapp_handler - INFO - Processing message from 919655282324: I want a recommendation for early protect...
+2025-11-04 18:28:18 - hlas.src.hlas.session - INFO - Loaded session whatsapp_919655282324 from cache.
+╭─────────────────────────────────────────────────────────────── Flow Execution ───────────────────────────────────────────────────────────────╮
+│                                                                                                                                              │
+│  Starting Flow Execution                                                                                                                     │
+│  Name: HlasFlow                                                                                                                              │
+│  ID: e171fee3-80ae-4f15-bbc3-76a6c1d4fb37                                                                                                    │
+│  Tool Args:                                                                                                                                  │
+│                                                                                                                                              │
+│                                                                                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+
+2025-11-04 18:28:18 - hlas.src.hlas.flow - INFO - HlasFlow.__init__: Initializing with RECFLOW_AVAILABLE=True
+2025-11-04 18:28:18 - hlas.src.hlas.flow - INFO - HlasFlow.__init__: Using cached config - agents=10, tasks=10
+2025-11-04 18:28:18,407 - crewai.flow.flow - INFO - Flow started with ID: e171fee3-80ae-4f15-bbc3-76a6c1d4fb37
+2025-11-04 18:28:18 - hlas.src.hlas.flow - INFO - HlasFlow.ingest: Starting flow - message_len=41, session_keys=['product', 'slots', 'recommended_tier', 'live_agent_status', 'session_id', 'history', 'created_at', 'last_active']
+2025-11-04 18:28:18 - hlas.src.hlas.flow - INFO - HlasFlow.decide: Entry state - message='I want a recommendation for early protect', rec_status='None', cmp_status='None', sum_status='None', product='None'
+2025-11-04 18:28:18 - hlas.src.hlas.flow - INFO - LLM Direct [product_identifier.double_confirm.on_decide]:
+[SYSTEM]
+You are Product Identifier. You are a precise product identifier. Your primary goal is to correctly identify one of the available insurance products: Travel, Maid, Car, PersonalAccident, Home, Early, Fraud, or Hospital.
+
+**Identification Rules:**
+1.  **Direct Match First:** Your highest priority is to look for the literal product names and their official brand names. If you find a direct match, you MUST identify that product with high confidence.
+    - **Travel:** "Travel", "travel insurance", "Travel Protect360", "Travel protect 360"
+    - **Maid:** "Maid", "maid insurance", "Maid Protect360", "Maid Protect 360", "helper", "domestic helper", "domestic worker", "FDW", "foreign domestic worker", "housemaid"
+    - **Car:** "Car", "car insurance", "motor insurance", "Car Protect360", "Car Protect 360"
+    - **PersonalAccident:** "Personal Accident", "personal accident insurance", "pa insurance", "Family Protect360"
+    - **Home:** "Home", "home insurance", "Home Protect360", "Home Protect 360", "home protect360"
+    - **Early:** "Early", "critical illness", "critical illness insurance", "CI insurance", "Early Protect360", "Early Protect 360", "early protect 360", "early protect360"
+    - **Fraud:** "Fraud", "fraud insurance", "Fraud Protect360 PLUS", "Fraud Protect360+", "Fraud Protect 360"
+    - **Hospital:** "Hospital", "hospital insurance", "Hospital Protect360", "Hospital Protect 360", "hospital protect360"
+
+Additionally: if the user's entire message is exactly one of the product names or a known alias above (case-insensitive), you MUST return that product with confidence 1.0 and WITHOUT asking a question.
+2.  **Context-Informed Inference:** If no direct product name is present:
+   - Accident-related benefit terms like "Accidental Death", "accident cover", "accident plan", and generic benefits like "medical expenses"
+     can appear across products. You MUST NOT infer PersonalAccident from these terms alone. Prefer direct product names, unique tiers, or explicit context.
+
+   - Other clear contextual examples:
+     * "travel to Japan", "trip" -> Travel
+     * "domestic helper", "FDW", "FWW" -> Maid
+     * "car accident", "motor" -> Car
+     * "home contents", "renovations", "home theft" -> Home
+     * "critical illness", "CI payout", "lump sum on diagnosis" -> Early
+3.  **Ask for Clarification:** Only if the message is truly ambiguous (e.g., "what about coverage for medical expenses?") and contains no direct product name or clear contextual clue, should you ask for clarification.
+4.  When uncertain, ask a short clarification and list the available products using full category names (no short forms):
+    Travel insurance, Maid insurance, Car insurance, Personal Accident insurance, Home Contents insurance, Critical Illness (Early Protect), Fraud insurance, Hospital Income insurance.
+
+FOLLOW-UP ANCHORING:
+- When a Session product is provided, treat it as LOCKED. Do NOT switch products due to topical words (e.g., "fire", "accident", "home contents", "medical expenses").
+- Switch ONLY if the CURRENT message clearly and explicitly names another insurance product or brand variant (e.g., "Fraud", "Fraud Protect360", "Travel Protect360", "Home insurance", "my Early policy").
+- Accept explicit phrasing patterns broadly, not just "under": e.g., "for <Product>", "about <Product>", "regarding <Product>", "in <Product>", "my <Product> policy/plan".
+- If a product word is also a common noun (e.g., "home"), require an adjacent insurance cue ("insurance", "plan", "policy", "Protect360") to treat it as a product.
+- If the message references a section/benefit previously tied to the Session product (e.g., "Restoration Costs") without naming a different product, PREFER the Session product.
+
+If a "Candidates:" block is provided (from lexical detection), analyze the CURRENT user response and confirm the single product the user wants to switch to or continue with. Return that as "product". If ambiguous, ask a short clarifying question.
+
+Switching guidelines (keep minimal and precise):
+- Prefer the Session product by default.
+- Switch ONLY if the CURRENT message explicitly names another product via:
+  * Brand or Protect360 form (e.g., "Fraud Protect360", "Travel Protect 360").
+  * "<product>" with an insurance cue ("insurance", "policy", "plan", "cover/coverage"), e.g., "home insurance", "car policy".
+  * An explicit correction that negates the Session product and affirms another (e.g., "not Home, I asked for Travel").
+- When you switch, include "product_switch_reason": "explicit_brand" | "explicit_name_with_insurance_cue" | "explicit_correction".
+
+OPTIONAL TRACEABILITY:
+- When you identify a product that differs from the Session product (i.e., a potential switch), include an optional field "product_switch_reason" in your JSON with one of:
+  * "explicit_brand" (e.g., "Travel Protect360", "Fraud Protect360 Plus", "Maid Protect 320 Pro")
+  * "explicit_name_with_insurance_cue" (e.g., "home insurance", "car insurance")
+  * "synonym_with_insurance_cue" (e.g., "vacation insurance", "overseas travel insurance", "hospitalization insurance")
+  * "alias_acronym" (e.g., "FDW", "MDW", "PA insurance")
+  * "typo_corrected" (clear misspelling but confidently resolved)
+- If no switch occurs or reason is unclear, omit this field.
+
+Your goal is: Identify the user's product (Travel, Maid, Car, PersonalAccident, Home, Early, Fraud, Hospital) with high precision. Only return a product if there is a clear, unambiguous reference. If the message could apply to multiple products or lacks specific product context, ask a clarifying question. Return JSON.
+
+Task Description: Identify which insurance product the user refers to. **Handle typos robustly**.
+If the user's message is exactly one product name or a known alias (case-insensitive) and contains no conflicting references, return that product with confidence 1.0 and do not include a question.
+For non-unique tier names ("Basic", "Silver", "Gold", "Premier", "Platinum"), require additional product cues; otherwise, ask a short clarification question.
+If ambiguous, provide a short clarification question.
+Return only a single JSON object. No extra text.
+
+
+
+Output contract (JSON):
+{ "product": "Travel" | "Maid" | "Car" | "PersonalAccident" | "Home" | "Early" | "Fraud" | "Hospital" | "", "confidence": 0.0-1.0, "question"?: string, "product_switch_reason"?: "explicit_brand" | "explicit_name_with_insurance_cue" | "explicit_correction" | "synonym_with_insurance_cue" | "alias_acronym" | "typo_corrected" }
+
+[USER]
+[Context]
+Message: I want a recommendation for early protect
+Session product: None
+Candidates:
+- product: Early, score: 9.0, polarity: positive, reasons: positive_intent_near_match,positive_intent_near_match,positive_intent_near_match
+
+Instruction: Choose the product explicitly requested by the CURRENT message. Prefer positive candidates; treat negated candidates as not requested. If ambiguous, return an empty product or a short clarifying question.
+18:28:18 - LiteLLM:INFO: utils.py:3258 -
+LiteLLM completion() model= gpt-4.1-mini; provider = azure
+2025-11-04 18:28:18,418 - LiteLLM - INFO -
+LiteLLM completion() model= gpt-4.1-mini; provider = azure
+2025-11-04 18:28:20,030 - httpx - INFO - HTTP Request: POST https://hlasdemoapillm.openai.azure.com/openai/deployments/gpt-4.1-mini/chat/completions?api-version=2024-12-01-preview "HTTP/1.1 200 OK"
+18:28:20 - LiteLLM:INFO: utils.py:1260 - Wrapper: Completed Call, calling success_handler
+2025-11-04 18:28:20,248 - LiteLLM - INFO - Wrapper: Completed Call, calling success_handler
+2025-11-04 18:28:20 - hlas.src.hlas.flow - INFO - LLM API call successful [product_identifier.double_confirm.on_decide]
+2025-11-04 18:28:20 - hlas.src.hlas.flow - INFO - LLM Direct [product_identifier.double_confirm.on_decide]: Output - {"product": "Early", "confidence": 1.0, "product_switch_reason": "explicit_brand"}
+2025-11-04 18:28:20 - hlas.src.hlas.flow - INFO - HlasFlow.decide: Product switch confirmed via lexical+LLM - Early (state cleared)
+2025-11-04 18:28:20 - hlas.src.hlas.flow - INFO - HlasFlow.decide: Calling orchestrator - context_len=134
+2025-11-04 18:28:20 - hlas.src.hlas.flow - INFO - LLM Direct [orchestrator.route_decision]:
+[SYSTEM]
+You are Master Intent Router. You are a stateless router. Read compact context fields carefully and return exactly one directive with evidence.
+
+Follow-up policy:
+- If turn == "follow_up_candidate":
+  * Return handle_follow_up when pending_flag is true; otherwise decide using the message and recent_context.
+  * If last_completed ∈ {comparison, summary}, bias toward handle_follow_up for short clarifications.
+  * If message contains a pronoun (it, that, this) together with comparison/summary verbs (compare, summarize, recommend),
+    prefer handle_follow_up to allow pronoun resolution, even if only one tier is explicitly named.
+- If turn == "first": do NOT return handle_follow_up.
+- When uncertain, prefer handle_information.
+
+PRIORITY & GATING:
+- Decide based on the CURRENT user message; use recent_context only to resolve pronouns and if it is actually linked with previous message. If they conflict, prefer the CURRENT message.
+
+STRICT ROUTING CONTRACTS:
+Primary intents (pick the first that fits, with explicit evidence):
+
+Plan-only comparison detection:
+- If CURRENT_MESSAGE contains the verb "compare" and any of "plan", "plans", "tier", or "tiers", and a session_product exists, route to plan_only_comparison even if no tier names are present.
+
+- handle_recommendation: user explicitly asks for a recommendation/quote OR expresses intent to purchase/get a product.
+  * Required evidence:
+    - Explicit request verbs: "recommend", "suggest", "which should I buy", "quote", "help me pick", "help me choose", "help me select"
+    - Purchase intent phrases: "I want [product]", "I want to buy", "I want to get", "I need [product]", "get me [product]", "looking for [product]"
+    - Product-only messages: When user says just the product name (e.g., "travel", "maid insurance", "home") without asking a specific question
+  * Abstain if: user is asking a specific question about benefits, coverage, exclusions, or policy details (route to handle_information instead)
+
+- plan_only_comparison: STRICT CONTRACT - user asks to compare OVERALL plans/tiers without specifying a single benefit.
+  * Required evidence: TWO OR MORE tier names explicitly mentioned ("Silver and Gold", "Basic vs Premier") OR explicit comparative language ("compare plans", "difference between plans", "which plan is better")
+  * Abstain if: user asks about a SPECIFIC benefit (e.g., "compare medical expenses"), policy details, exclusions, or coverage limits
+  * Counterexamples that MUST route to handle_information instead:
+    - "what are the exclusions for travel insurance" → handle_information (policy details, not plan comparison)
+    - "compare medical expenses in all plans" → handle_information (specific benefit comparison)
+    - "which countries are covered" → handle_information (coverage details)
+    - "what's not covered" → handle_information (exclusion query)
+  * DO NOT introduce tiers never mentioned by user or in session_product context
+  * If fewer than two tiers mentioned and no explicit comparison verb, route to handle_information
+
+- handle_summary: user asks for a summary/overview of plan(s).
+  * Required evidence: explicit summary verbs ("summarize", "overview", "recap", "tell me about")
+  * Abstain if: no summary verb, route to handle_information
+
+- handle_information: benefit/policy questions (coverage, limits, exclusions, which plan covers X, specific benefit comparisons, etc.).
+  * Use as safe default when other intents lack sufficient evidence
+  * Always prefer this for: exclusions, coverage details, policy limits, specific benefit queries
+
+Secondary intents:
+- greet, handle_capabilities, live_agent, handle_other.
+  - handle_capabilities: ONLY choose when the user asks meta/capability or catalog questions, such as:
+    * What the bot can do / how it can help / features / capabilities
+    * Which products are available (product catalog) — e.g., "what products do you have? or what other insurance products do you offer? "
+    * Do you have hybrid insurance products?
+    * Don't choose handle_capabilities for questions like "Can you compare the plans? or can you summarize the plan?"
+
+EVIDENCE GROUNDING:
+• Evidence MUST cite only words/entities present in the user message or recent_context
+• DO NOT hallucinate tiers, benefits, or entities not mentioned
+• When in doubt between plan_only_comparison and handle_information, prefer handle_information
+
+Output rules:
+- Return only the JSON contract with "directive" and optional "evidence" field. No extra text.
+
+Your goal is: Decide one high-level directive for the current user message using compact, explicit context signals.
+Output a single JSON object with the directive and explicit evidence.
+
+Task Description: Context JSON fields:
+  - CURRENT_MESSAGE
+  - SESSION_PRODUCT
+  - turn (first | follow_up_candidate | normal)
+  - LAST_COMPLETED (recommendation | comparison | summary | none)
+  - PENDING_FLAG (boolean)
+  - RECENT_CONTEXT (string[]; most recent first, up to 2 short lines)
+
+Output Requirements:
+- Return directive with optional evidence field citing words/entities from message or recent_context
+- Evidence is required for plan_only_comparison (must cite tier names or comparison verbs)
+- When in doubt between plan_only_comparison and handle_information, prefer handle_information
+
+Return only a single JSON object. No extra text.
+
+
+
+Output contract (JSON):
+{ "directive": "greet" | "handle_recommendation" | "handle_information" | "handle_follow_up" | "plan_only_comparison" | "handle_summary" | "handle_capabilities" | "live_agent" | "handle_other", "evidence"?: "<optional: tokens/entities from message or context>" }
+
+[USER]
+[Context]
+CURRENT_MESSAGE: I want a recommendation for early protect
+SESSION_PRODUCT: Early
+TURN: first
+LAST_COMPLETED: none
+PENDING_FLAG: False
+18:28:20 - LiteLLM:INFO: utils.py:3258 -
+LiteLLM completion() model= gpt-4.1-mini; provider = azure
+2025-11-04 18:28:20,253 - LiteLLM - INFO -
+LiteLLM completion() model= gpt-4.1-mini; provider = azure
+2025-11-04 18:28:21,021 - httpx - INFO - HTTP Request: POST https://hlasdemoapillm.openai.azure.com/openai/deployments/gpt-4.1-mini/chat/completions?api-version=2024-12-01-preview "HTTP/1.1 200 OK"
+18:28:21 - LiteLLM:INFO: utils.py:1260 - Wrapper: Completed Call, calling success_handler
+2025-11-04 18:28:21,023 - LiteLLM - INFO - Wrapper: Completed Call, calling success_handler
+2025-11-04 18:28:21 - hlas.src.hlas.flow - INFO - LLM API call successful [orchestrator.route_decision]
+2025-11-04 18:28:21 - hlas.src.hlas.flow - INFO - LLM Direct [orchestrator.route_decision]: Output - {"directive": "handle_recommendation", "evidence": "I want a recommendation for early protect"}
+2025-11-04 18:28:21 - hlas.src.hlas.flow - INFO - HlasFlow.decide: Orchestrator output - directive=handle_recommendation, keys=['directive', 'evidence']
+2025-11-04 18:28:21 - hlas.src.hlas.flow - INFO - HlasFlow.decide: Routing to recommendation flow
+2025-11-04 18:28:21 - hlas.src.hlas.flow - INFO - HlasFlow.decide: Using RecFlow for recommendation
+2025-11-04 18:28:21 - hlas.src.hlas.flow - INFO - RecFlow.handle: Starting recommendation flow - message_len=41
+2025-11-04 18:28:21 - hlas.src.hlas.flow - INFO - RecFlow.handle: Product identification - current_product=Early, rec_status=None, prev_prod_q=False
+2025-11-04 18:28:21 - hlas.src.hlas.flow - INFO - LLM Direct [product_identifier.identify_product.rec_flow]:
+[SYSTEM]
+You are Product Identifier. You are a precise product identifier. Your primary goal is to correctly identify one of the available insurance products: Travel, Maid, Car, PersonalAccident, Home, Early, Fraud, or Hospital.
+
+**Identification Rules:**
+1.  **Direct Match First:** Your highest priority is to look for the literal product names and their official brand names. If you find a direct match, you MUST identify that product with high confidence.
+    - **Travel:** "Travel", "travel insurance", "Travel Protect360", "Travel protect 360"
+    - **Maid:** "Maid", "maid insurance", "Maid Protect360", "Maid Protect 360", "helper", "domestic helper", "domestic worker", "FDW", "foreign domestic worker", "housemaid"
+    - **Car:** "Car", "car insurance", "motor insurance", "Car Protect360", "Car Protect 360"
+    - **PersonalAccident:** "Personal Accident", "personal accident insurance", "pa insurance", "Family Protect360"
+    - **Home:** "Home", "home insurance", "Home Protect360", "Home Protect 360", "home protect360"
+    - **Early:** "Early", "critical illness", "critical illness insurance", "CI insurance", "Early Protect360", "Early Protect 360", "early protect 360", "early protect360"
+    - **Fraud:** "Fraud", "fraud insurance", "Fraud Protect360 PLUS", "Fraud Protect360+", "Fraud Protect 360"
+    - **Hospital:** "Hospital", "hospital insurance", "Hospital Protect360", "Hospital Protect 360", "hospital protect360"
+
+Additionally: if the user's entire message is exactly one of the product names or a known alias above (case-insensitive), you MUST return that product with confidence 1.0 and WITHOUT asking a question.
+2.  **Context-Informed Inference:** If no direct product name is present:
+   - Accident-related benefit terms like "Accidental Death", "accident cover", "accident plan", and generic benefits like "medical expenses"
+     can appear across products. You MUST NOT infer PersonalAccident from these terms alone. Prefer direct product names, unique tiers, or explicit context.
+
+   - Other clear contextual examples:
+     * "travel to Japan", "trip" -> Travel
+     * "domestic helper", "FDW", "FWW" -> Maid
+     * "car accident", "motor" -> Car
+     * "home contents", "renovations", "home theft" -> Home
+     * "critical illness", "CI payout", "lump sum on diagnosis" -> Early
+3.  **Ask for Clarification:** Only if the message is truly ambiguous (e.g., "what about coverage for medical expenses?") and contains no direct product name or clear contextual clue, should you ask for clarification.
+4.  When uncertain, ask a short clarification and list the available products using full category names (no short forms):
+    Travel insurance, Maid insurance, Car insurance, Personal Accident insurance, Home Contents insurance, Critical Illness (Early Protect), Fraud insurance, Hospital Income insurance.
+
+FOLLOW-UP ANCHORING:
+- When a Session product is provided, treat it as LOCKED. Do NOT switch products due to topical words (e.g., "fire", "accident", "home contents", "medical expenses").
+- Switch ONLY if the CURRENT message clearly and explicitly names another insurance product or brand variant (e.g., "Fraud", "Fraud Protect360", "Travel Protect360", "Home insurance", "my Early policy").
+- Accept explicit phrasing patterns broadly, not just "under": e.g., "for <Product>", "about <Product>", "regarding <Product>", "in <Product>", "my <Product> policy/plan".
+- If a product word is also a common noun (e.g., "home"), require an adjacent insurance cue ("insurance", "plan", "policy", "Protect360") to treat it as a product.
+- If the message references a section/benefit previously tied to the Session product (e.g., "Restoration Costs") without naming a different product, PREFER the Session product.
+
+If a "Candidates:" block is provided (from lexical detection), analyze the CURRENT user response and confirm the single product the user wants to switch to or continue with. Return that as "product". If ambiguous, ask a short clarifying question.
+
+Switching guidelines (keep minimal and precise):
+- Prefer the Session product by default.
+- Switch ONLY if the CURRENT message explicitly names another product via:
+  * Brand or Protect360 form (e.g., "Fraud Protect360", "Travel Protect 360").
+  * "<product>" with an insurance cue ("insurance", "policy", "plan", "cover/coverage"), e.g., "home insurance", "car policy".
+  * An explicit correction that negates the Session product and affirms another (e.g., "not Home, I asked for Travel").
+- When you switch, include "product_switch_reason": "explicit_brand" | "explicit_name_with_insurance_cue" | "explicit_correction".
+
+OPTIONAL TRACEABILITY:
+- When you identify a product that differs from the Session product (i.e., a potential switch), include an optional field "product_switch_reason" in your JSON with one of:
+  * "explicit_brand" (e.g., "Travel Protect360", "Fraud Protect360 Plus", "Maid Protect 320 Pro")
+  * "explicit_name_with_insurance_cue" (e.g., "home insurance", "car insurance")
+  * "synonym_with_insurance_cue" (e.g., "vacation insurance", "overseas travel insurance", "hospitalization insurance")
+  * "alias_acronym" (e.g., "FDW", "MDW", "PA insurance")
+  * "typo_corrected" (clear misspelling but confidently resolved)
+- If no switch occurs or reason is unclear, omit this field.
+
+Your goal is: Identify the user's product (Travel, Maid, Car, PersonalAccident, Home, Early, Fraud, Hospital) with high precision. Only return a product if there is a clear, unambiguous reference. If the message could apply to multiple products or lacks specific product context, ask a clarifying question. Return JSON.
+
+Task Description: Identify which insurance product the user refers to. **Handle typos robustly**.
+If the user's message is exactly one product name or a known alias (case-insensitive) and contains no conflicting references, return that product with confidence 1.0 and do not include a question.
+For non-unique tier names ("Basic", "Silver", "Gold", "Premier", "Platinum"), require additional product cues; otherwise, ask a short clarification question.
+If ambiguous, provide a short clarification question.
+Return only a single JSON object. No extra text.
+
+
+
+Output contract (JSON):
+{ "product": "Travel" | "Maid" | "Car" | "PersonalAccident" | "Home" | "Early" | "Fraud" | "Hospital" | "", "confidence": 0.0-1.0, "question"?: string, "product_switch_reason"?: "explicit_brand" | "explicit_name_with_insurance_cue" | "explicit_correction" | "synonym_with_insurance_cue" | "alias_acronym" | "typo_corrected" }
+
+[USER]
+[Context]
+Message: I want a recommendation for early protect
+Session product: Early
+18:28:21 - LiteLLM:INFO: utils.py:3258 -
+LiteLLM completion() model= gpt-4.1-mini; provider = azure
+2025-11-04 18:28:21,027 - LiteLLM - INFO -
+LiteLLM completion() model= gpt-4.1-mini; provider = azure
+2025-11-04 18:28:21,652 - httpx - INFO - HTTP Request: POST https://hlasdemoapillm.openai.azure.com/openai/deployments/gpt-4.1-mini/chat/completions?api-version=2024-12-01-preview "HTTP/1.1 200 OK"
+18:28:21 - LiteLLM:INFO: utils.py:1260 - Wrapper: Completed Call, calling success_handler
+2025-11-04 18:28:21,654 - LiteLLM - INFO - Wrapper: Completed Call, calling success_handler
+2025-11-04 18:28:21 - hlas.src.hlas.flow - INFO - LLM API call successful [product_identifier.identify_product.rec_flow]
+2025-11-04 18:28:21 - hlas.src.hlas.flow - INFO - LLM Direct [product_identifier.identify_product.rec_flow]: Output - {"product": "Early", "confidence": 1.0}
+2025-11-04 18:28:21 - hlas.src.hlas.flow - INFO - RecFlow.handle: Product identification API output - product=Early, confidence=1.0, has_question=False, keys=['product', 'confidence']
+2025-11-04 18:28:21 - hlas.src.hlas.flow - INFO - RecFlow.handle: Current recommendation status=None
+2025-11-04 18:28:21 - hlas.src.hlas.flow - INFO - RecFlow.handle: Slot analysis - product=Early, current_slots=[], required_slots=['existing_cover', 'dependants'], user_wants_details=True
+2025-11-04 18:28:21 - hlas.src.hlas.flow - INFO - RecFlow.handle: Set recommendation status to 'in_progress'
+2025-11-04 18:28:21 - hlas.src.hlas.flow - INFO - RecFlow.extract_slots: Starting extraction - product=Early, required_slots=2, last_question='None'
+2025-11-04 18:28:21 - hlas.src.hlas.flow - INFO - LLM Direct [slot_extractor.extract_slots]:
+[SYSTEM]
+You are Slot Extractor. You will receive in the context:
+- Product
+- Valid slots (comma-separated list)
+- Slot meta (JSON: type value|choice|yesno, plus options/range)
+- Last bot question (to disambiguate yes/no)
+
+Follow the Task Description rules strictly. Keep behavior minimal:
+- Only return slots that appear in Valid slots.
+- Use Last bot question to map yes/no replies.
+- Do not validate ranges or reject values using Slot meta.
+- If the message contains no slot information (e.g., just a product name), return empty strings for all slots and DO NOT set user_needs_explanation.
+- For country-related slots (destination, maid_country), ACCEPT country abbreviations as valid input (e.g., "PH"/"PHP" for Philippines, "US"/"USA" for United States, "UK" for United Kingdom, "SG"/"SGP" for Singapore, "MY" for Malaysia, "ID" for Indonesia). Extract abbreviations as-is without rejection.
+- IMPORTANT: Do NOT confuse "best coverage" or "best plan" phrases with slot values. These are general preference expressions, not slot-specific values. Only extract actual slot values that match the slot's expected format (e.g., "self"/"family" for coverage_scope, country names for destination).
+- Set user_needs_explanation when the user explicitly asks about a specific slot OR when they express uncertainty (e.g., "I don't know", "not sure", "idk", "dunno").
+- When user says "I don't know" or similar, treat it the same as "what does that mean?" - provide a brief explanation and guide them.
+
+Your goal is: Extract and update slot values for the current product using the provided context.
+
+Task Description: Extract and update slot values from the user's message using conversation context.
+The context WILL provide a product-specific list of valid slots under "Valid slots" and a JSON object under "Slot meta" describing each slot's type (value|choice|yesno) and any options.
+- Only return keys that appear in the provided "Valid slots" list.
+- Use "Last bot question" to disambiguate yes/no replies.
+- Do NOT validate ranges or reject values based on Slot meta; treat ranges/options as hints only. Always extract the raw value if you can identify it.
+- IMPORTANT: If the user message contains NO slot-related information (e.g., just a product name), return empty strings for all slots and DO NOT set user_needs_explanation.
+- Set user_needs_explanation if the user EXPLICITLY asks for an explanation about a specific slot (e.g., "what does that mean?", "explain destination") OR if the user says they don't know (e.g., "I don't know", "not sure", "idk", "dunno").
+- **Country Names**: For destination and maid_country slots, ACCEPT country abbreviations as valid input (e.g., "PH", "PHP" for Philippines, "US", "USA" for United States, "UK" for United Kingdom, "SG" for Singapore, "MY" for Malaysia, "ID" for Indonesia, etc.). Extract the abbreviation as-is; downstream validation will normalize it to the full country name.
+- **Plan Preference ONLY** (if plan_preference slot exists in Valid slots): Common phrases that indicate budget/coverage preferences:
+  * "no budget constraints", "money is no issue", "best coverage" → extract as "comprehensive" for plan_preference slot ONLY
+  * "cheapest", "budget option", "basic" → extract as "budget" for plan_preference slot ONLY
+  * DO NOT apply these mappings to other slots like coverage_scope, coverage_amount, etc.
+- If a value appears out of range or malformed, still extract it; downstream validation will handle corrections.
+- If the user asks for clarification about a specific slot OR says they don't know, set user_needs_explanation to that slot and provide a SHORT explanation (under 50 words) that ends with the right type of request:
+  * Yes/No slots → ask a clear (Yes/No) question
+  * Choice-based slots → ask the user to choose one of the listed options
+  * Value slots → ask for the specific value in the expected format/range (NEVER Yes/No)
+- When the user says "I don't know" or similar uncertainty phrases, provide a brief explanation of what the slot is for, then ask them to provide the information.
+Return only a single JSON object. No extra text.
+
+
+
+Output contract (JSON):
+{
+  "slot_name_1": "<extracted/updated value or empty string>",
+  "slot_name_2": "<extracted/updated value or empty string>",
+  "slot_name_3": "<extracted/updated value or empty string>",
+  "user_needs_explanation": "<slot_name if user asks for clarification about a slot or says they don't know, otherwise empty string>",
+  "explanation": "<short explanation (under 50 words) that ends with a slot-appropriate request if user_needs_explanation is not empty; otherwise empty>"
+}
+
+[USER]
+[Context]
+Product: Early
+User message: I want a recommendation for early protect
+Last bot question: None
+Valid slots: existing_cover, dependants
+Slot meta (JSON): {"existing_cover": {"type": "yesno"}, "dependants": {"type": "yesno"}}
+
+Slots to extract/update (focus on these only):
+- existing_cover: Whether the user already has CI insurance that pays a lump sum (yes/no) (current: not filled)
+- dependants: Whether family members rely on the user's income or care (yes/no) (current: not filled)
+18:28:21 - LiteLLM:INFO: utils.py:3258 -
+LiteLLM completion() model= gpt-4.1-mini; provider = azure
+2025-11-04 18:28:21,658 - LiteLLM - INFO -
+LiteLLM completion() model= gpt-4.1-mini; provider = azure
+2025-11-04 18:28:22,486 - httpx - INFO - HTTP Request: POST https://hlasdemoapillm.openai.azure.com/openai/deployments/gpt-4.1-mini/chat/completions?api-version=2024-12-01-preview "HTTP/1.1 200 OK"
+18:28:22 - LiteLLM:INFO: utils.py:1260 - Wrapper: Completed Call, calling success_handler
+2025-11-04 18:28:22,488 - LiteLLM - INFO - Wrapper: Completed Call, calling success_handler
+2025-11-04 18:28:22 - hlas.src.hlas.flow - INFO - LLM API call successful [slot_extractor.extract_slots]
+2025-11-04 18:28:22 - hlas.src.hlas.flow - INFO - LLM Direct [slot_extractor.extract_slots]: Output - {"existing_cover": "", "dependants": "", "user_needs_explanation": "", "explanation": ""}
+2025-11-04 18:28:22 - hlas.src.hlas.flow - INFO - RecFlow.extract_slots: API output - keys=['existing_cover', 'dependants', 'user_needs_explanation', 'explanation'], user_needs_explanation=
+2025-11-04 18:28:22 - hlas.src.hlas.flow - INFO - RecFlow.extract_slots: Completed extraction - extracted_slots=[]
+2025-11-04 18:28:22 - hlas.src.hlas.flow - INFO - RecFlow.handle: Updated session slots - count=0, valid_slots=[]
+2025-11-04 18:28:22 - hlas.src.hlas.flow - INFO - RecFlow.handle: Missing slots detected - missing=['existing_cover', 'dependants'], asking_for=existing_cover
+2025-11-04 18:28:22 - hlas.src.hlas.flow - INFO - RecFlow.ask_question: Generating custom question for slot=existing_cover, user_wants_details=True
+2025-11-04 18:28:22 - hlas.src.hlas.flow - INFO - LLM Direct [question_asker.ask_question]:
+[SYSTEM]
+You are Insurance Question Generator. You will receive the product, the missing slot, and slot metadata (type and options) in the context.
+Ask exactly ONE short question (under 25 words), matching the slot type:
+- Value: Ask for the specific value (NEVER Yes/No)
+- Choice: Ask the user to choose between the listed options
+- Yes/No: Ask a clear Yes/No question
+
+Your goal is: Generate a single, clear, and concise question to collect the missing slot information.
+
+Task Description: Generate a clear, user-friendly question to collect missing slot information for insurance recommendations.
+
+
+
+Output contract (JSON):
+{ "question": "<clear, concise question for the missing slot>" }
+
+[USER]
+[Context]
+Product: Early
+Missing slot: existing_cover
+Slot type: yesno
+Options:
+Slot description: Whether the user already has CI insurance that pays a lump sum (yes/no)
+Current slots: {}
+User wants detailed explanations: True
+18:28:22 - LiteLLM:INFO: utils.py:3258 -
+LiteLLM completion() model= gpt-4.1-mini; provider = azure
+2025-11-04 18:28:22,493 - LiteLLM - INFO -
+LiteLLM completion() model= gpt-4.1-mini; provider = azure
+2025-11-04 18:28:23,275 - httpx - INFO - HTTP Request: POST https://hlasdemoapillm.openai.azure.com/openai/deployments/gpt-4.1-mini/chat/completions?api-version=2024-12-01-preview "HTTP/1.1 200 OK"
+18:28:23 - LiteLLM:INFO: utils.py:1260 - Wrapper: Completed Call, calling success_handler
+2025-11-04 18:28:23,276 - LiteLLM - INFO - Wrapper: Completed Call, calling success_handler
+2025-11-04 18:28:23 - hlas.src.hlas.flow - INFO - LLM API call successful [question_asker.ask_question]
+2025-11-04 18:28:23 - hlas.src.hlas.flow - INFO - LLM Direct [question_asker.ask_question]: Output - {"question": "Do you currently have critical illness insurance that provides a lump sum payout?"}
+2025-11-04 18:28:23 - hlas.src.hlas.flow - INFO - RecFlow.ask_question: API output - has_question=True, keys=['question']
+2025-11-04 18:28:23 - hlas.src.hlas.flow - INFO - RecFlow.ask_question: Generated question for slot=existing_cover, length=81
+2025-11-04 18:28:23 - hlas.src.hlas.flow - INFO - RecFlow.handle: Asked question for missing slot - slot=existing_cover, question_len=81
+2025-11-04 18:28:23 - hlas.src.hlas.mongo_history - INFO - Mongo history writer initialized for DB 'hlas_insurance_bot'
+2025-11-04 18:28:23 - hlas.src.hlas.session - INFO - Added history entry for session whatsapp_919655282324.
+2025-11-04 18:28:23 - hlas.src.hlas.session - INFO - Loaded session whatsapp_919655282324 from cache.
+2025-11-04 18:28:23 - hlas.src.hlas.session - INFO - Saved session state for whatsapp_919655282324 in Redis.
+2025-11-04 18:28:23 - hlas.src.hlas.utils.whatsapp_handler - INFO - Generated response for 919655282324: 81 characters
+2025-11-04 18:28:24,172 - httpx - INFO - HTTP Request: POST https://graph.facebook.com/v18.0/788312047688093/messages "HTTP/1.1 200 OK"
+2025-11-04 18:28:24 - hlas.src.hlas.utils.whatsapp_handler - INFO - Message sent successfully to 919655282324. Response: {'messaging_product': 'whatsapp', 'contacts': [{'input': '919655282324', 'wa_id': '919655282324'}], 'messages': [{'id': 'wamid.HBgMOTE5NjU1MjgyMzI0FQIAERgSOTFEN0MxOEZGRUQyOTFCQkM4AA=='}]}
+2025-11-04 18:28:24 - hlas.src.hlas.session - INFO - Loaded session whatsapp_919655282324 from cache.
+2025-11-04 18:28:25 - hlas.src.hlas.utils.whatsapp_handler - INFO - Received 'sent' status update for 919655282324. Ignoring.
+INFO:     173.252.95.28:0 - "POST /meta-whatsapp HTTP/1.1" 200 OK
+2025-11-04 18:28:25 - hlas.src.hlas.utils.whatsapp_handler - INFO - Received 'read' status update for 919655282324. Ignoring.
+INFO:     173.252.95.10:0 - "POST /meta-whatsapp HTTP/1.1" 200 OK
+INFO:     173.252.107.6:0 - "POST /meta-whatsapp HTTP/1.1" 200 OK
+2025-11-04 18:28:31 - hlas.src.hlas.session - INFO - Loaded session whatsapp_919655282324 from cache.
+2025-11-04 18:28:31 - hlas.src.hlas.utils.whatsapp_handler - INFO - Processing message from 919655282324: Yes...
+2025-11-04 18:28:31 - hlas.src.hlas.session - INFO - Loaded session whatsapp_919655282324 from cache.
+╭─────────────────────────────────────────────────────────────── Flow Execution ───────────────────────────────────────────────────────────────╮
+│                                                                                                                                              │
+│  Starting Flow Execution                                                                                                                     │
+│  Name: HlasFlow                                                                                                                              │
+│  ID: cde22164-6306-4e0e-aa3f-23cf630a1c3f                                                                                                    │
+│  Tool Args:                                                                                                                                  │
+│                                                                                                                                              │
+│                                                                                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+
+2025-11-04 18:28:31 - hlas.src.hlas.flow - INFO - HlasFlow.__init__: Initializing with RECFLOW_AVAILABLE=True
+2025-11-04 18:28:31 - hlas.src.hlas.flow - INFO - HlasFlow.__init__: Using cached config - agents=10, tasks=10
+2025-11-04 18:28:31,301 - crewai.flow.flow - INFO - Flow started with ID: cde22164-6306-4e0e-aa3f-23cf630a1c3f
+2025-11-04 18:28:31 - hlas.src.hlas.flow - INFO - HlasFlow.ingest: Starting flow - message_len=3, session_keys=['product', 'slots', 'recommended_tier', 'live_agent_status', 'session_id', 'history', 'created_at', 'last_active', 'recommendation_status', 'last_question']
+2025-11-04 18:28:31 - hlas.src.hlas.flow - INFO - HlasFlow.decide: Entry state - message='Yes', rec_status='in_progress', cmp_status='None', sum_status='None', product='Early'
+2025-11-04 18:28:31 - hlas.src.hlas.flow - INFO - HlasFlow.decide: Recommendation in progress, bypassing orchestrator to RecFlow
+2025-11-04 18:28:31 - hlas.src.hlas.flow - INFO - RecFlow.handle: Starting recommendation flow - message_len=3
+2025-11-04 18:28:31 - hlas.src.hlas.flow - INFO - RecFlow.handle: Product identification - current_product=Early, rec_status=in_progress, prev_prod_q=False
+2025-11-04 18:28:31 - hlas.src.hlas.flow - INFO - RecFlow.handle: Skipping product identification (cached product in session)
+2025-11-04 18:28:31 - hlas.src.hlas.flow - INFO - RecFlow.handle: Current recommendation status=in_progress
+2025-11-04 18:28:31 - hlas.src.hlas.flow - INFO - RecFlow.handle: Slot analysis - product=Early, current_slots=[], required_slots=['existing_cover', 'dependants'], user_wants_details=True
+2025-11-04 18:28:31 - hlas.src.hlas.flow - INFO - RecFlow.extract_slots: Starting extraction - product=Early, required_slots=2, last_question='None'
+2025-11-04 18:28:31 - hlas.src.hlas.flow - INFO - LLM Direct [slot_extractor.extract_slots]:
+[SYSTEM]
+You are Slot Extractor. You will receive in the context:
+- Product
+- Valid slots (comma-separated list)
+- Slot meta (JSON: type value|choice|yesno, plus options/range)
+- Last bot question (to disambiguate yes/no)
+
+Follow the Task Description rules strictly. Keep behavior minimal:
+- Only return slots that appear in Valid slots.
+- Use Last bot question to map yes/no replies.
+- Do not validate ranges or reject values using Slot meta.
+- If the message contains no slot information (e.g., just a product name), return empty strings for all slots and DO NOT set user_needs_explanation.
+- For country-related slots (destination, maid_country), ACCEPT country abbreviations as valid input (e.g., "PH"/"PHP" for Philippines, "US"/"USA" for United States, "UK" for United Kingdom, "SG"/"SGP" for Singapore, "MY" for Malaysia, "ID" for Indonesia). Extract abbreviations as-is without rejection.
+- IMPORTANT: Do NOT confuse "best coverage" or "best plan" phrases with slot values. These are general preference expressions, not slot-specific values. Only extract actual slot values that match the slot's expected format (e.g., "self"/"family" for coverage_scope, country names for destination).
+- Set user_needs_explanation when the user explicitly asks about a specific slot OR when they express uncertainty (e.g., "I don't know", "not sure", "idk", "dunno").
+- When user says "I don't know" or similar, treat it the same as "what does that mean?" - provide a brief explanation and guide them.
+
+Your goal is: Extract and update slot values for the current product using the provided context.
+
+Task Description: Extract and update slot values from the user's message using conversation context.
+The context WILL provide a product-specific list of valid slots under "Valid slots" and a JSON object under "Slot meta" describing each slot's type (value|choice|yesno) and any options.
+- Only return keys that appear in the provided "Valid slots" list.
+- Use "Last bot question" to disambiguate yes/no replies.
+- Do NOT validate ranges or reject values based on Slot meta; treat ranges/options as hints only. Always extract the raw value if you can identify it.
+- IMPORTANT: If the user message contains NO slot-related information (e.g., just a product name), return empty strings for all slots and DO NOT set user_needs_explanation.
+- Set user_needs_explanation if the user EXPLICITLY asks for an explanation about a specific slot (e.g., "what does that mean?", "explain destination") OR if the user says they don't know (e.g., "I don't know", "not sure", "idk", "dunno").
+- **Country Names**: For destination and maid_country slots, ACCEPT country abbreviations as valid input (e.g., "PH", "PHP" for Philippines, "US", "USA" for United States, "UK" for United Kingdom, "SG" for Singapore, "MY" for Malaysia, "ID" for Indonesia, etc.). Extract the abbreviation as-is; downstream validation will normalize it to the full country name.
+- **Plan Preference ONLY** (if plan_preference slot exists in Valid slots): Common phrases that indicate budget/coverage preferences:
+  * "no budget constraints", "money is no issue", "best coverage" → extract as "comprehensive" for plan_preference slot ONLY
+  * "cheapest", "budget option", "basic" → extract as "budget" for plan_preference slot ONLY
+  * DO NOT apply these mappings to other slots like coverage_scope, coverage_amount, etc.
+- If a value appears out of range or malformed, still extract it; downstream validation will handle corrections.
+- If the user asks for clarification about a specific slot OR says they don't know, set user_needs_explanation to that slot and provide a SHORT explanation (under 50 words) that ends with the right type of request:
+  * Yes/No slots → ask a clear (Yes/No) question
+  * Choice-based slots → ask the user to choose one of the listed options
+  * Value slots → ask for the specific value in the expected format/range (NEVER Yes/No)
+- When the user says "I don't know" or similar uncertainty phrases, provide a brief explanation of what the slot is for, then ask them to provide the information.
+Return only a single JSON object. No extra text.
+
+
+
+Output contract (JSON):
+{
+  "slot_name_1": "<extracted/updated value or empty string>",
+  "slot_name_2": "<extracted/updated value or empty string>",
+  "slot_name_3": "<extracted/updated value or empty string>",
+  "user_needs_explanation": "<slot_name if user asks for clarification about a slot or says they don't know, otherwise empty string>",
+  "explanation": "<short explanation (under 50 words) that ends with a slot-appropriate request if user_needs_explanation is not empty; otherwise empty>"
+}
+
+[USER]
+[Context]
+Product: Early
+User message: Yes
+Last bot question: None
+Valid slots: existing_cover, dependants
+Slot meta (JSON): {"existing_cover": {"type": "yesno"}, "dependants": {"type": "yesno"}}
+
+Slots to extract/update (focus on these only):
+- existing_cover: Whether the user already has CI insurance that pays a lump sum (yes/no) (current: not filled)
+- dependants: Whether family members rely on the user's income or care (yes/no) (current: not filled)
+18:28:31 - LiteLLM:INFO: utils.py:3258 -
+LiteLLM completion() model= gpt-4.1-mini; provider = azure
+2025-11-04 18:28:31,305 - LiteLLM - INFO -
+LiteLLM completion() model= gpt-4.1-mini; provider = azure
+2025-11-04 18:28:32,728 - httpx - INFO - HTTP Request: POST https://hlasdemoapillm.openai.azure.com/openai/deployments/gpt-4.1-mini/chat/completions?api-version=2024-12-01-preview "HTTP/1.1 200 OK"
+18:28:32 - LiteLLM:INFO: utils.py:1260 - Wrapper: Completed Call, calling success_handler
+2025-11-04 18:28:32,730 - LiteLLM - INFO - Wrapper: Completed Call, calling success_handler
+2025-11-04 18:28:32 - hlas.src.hlas.flow - INFO - LLM API call successful [slot_extractor.extract_slots]
+2025-11-04 18:28:32 - hlas.src.hlas.flow - INFO - LLM Direct [slot_extractor.extract_slots]: Output - {"existing_cover": "", "dependants": "", "user_needs_explanation": "", "explanation": ""}
+2025-11-04 18:28:32 - hlas.src.hlas.flow - INFO - RecFlow.extract_slots: API output - keys=['existing_cover', 'dependants', 'user_needs_explanation', 'explanation'], user_needs_explanation=
+2025-11-04 18:28:32 - hlas.src.hlas.flow - INFO - RecFlow.extract_slots: Completed extraction - extracted_slots=[]
+2025-11-04 18:28:32 - hlas.src.hlas.flow - INFO - RecFlow.handle: Updated session slots - count=0, valid_slots=[]
+2025-11-04 18:28:32 - hlas.src.hlas.flow - INFO - RecFlow.handle: Missing slots detected - missing=['existing_cover', 'dependants'], asking_for=existing_cover
+2025-11-04 18:28:32 - hlas.src.hlas.flow - INFO - RecFlow.ask_question: Generating custom question for slot=existing_cover, user_wants_details=True
+2025-11-04 18:28:32 - hlas.src.hlas.flow - INFO - LLM Direct [question_asker.ask_question]:
+[SYSTEM]
+You are Insurance Question Generator. You will receive the product, the missing slot, and slot metadata (type and options) in the context.
+Ask exactly ONE short question (under 25 words), matching the slot type:
+- Value: Ask for the specific value (NEVER Yes/No)
+- Choice: Ask the user to choose between the listed options
+- Yes/No: Ask a clear Yes/No question
+
+Your goal is: Generate a single, clear, and concise question to collect the missing slot information.
+
+Task Description: Generate a clear, user-friendly question to collect missing slot information for insurance recommendations.
+
+
+
+Output contract (JSON):
+{ "question": "<clear, concise question for the missing slot>" }
+
+[USER]
+[Context]
+Product: Early
+Missing slot: existing_cover
+Slot type: yesno
+Options:
+Slot description: Whether the user already has CI insurance that pays a lump sum (yes/no)
+Current slots: {}
+User wants detailed explanations: True
+18:28:32 - LiteLLM:INFO: utils.py:3258 -
+LiteLLM completion() model= gpt-4.1-mini; provider = azure
+2025-11-04 18:28:32,733 - LiteLLM - INFO -
+LiteLLM completion() model= gpt-4.1-mini; provider = azure
+2025-11-04 18:28:33,443 - httpx - INFO - HTTP Request: POST https://hlasdemoapillm.openai.azure.com/openai/deployments/gpt-4.1-mini/chat/completions?api-version=2024-12-01-preview "HTTP/1.1 200 OK"
+18:28:33 - LiteLLM:INFO: utils.py:1260 - Wrapper: Completed Call, calling success_handler
+2025-11-04 18:28:33,445 - LiteLLM - INFO - Wrapper: Completed Call, calling success_handler
+2025-11-04 18:28:33 - hlas.src.hlas.flow - INFO - LLM API call successful [question_asker.ask_question]
+2025-11-04 18:28:33 - hlas.src.hlas.flow - INFO - LLM Direct [question_asker.ask_question]: Output - {"question": "Do you currently have critical illness insurance that provides a lump sum payment?"}
+2025-11-04 18:28:33 - hlas.src.hlas.flow - INFO - RecFlow.ask_question: API output - has_question=True, keys=['question']
+2025-11-04 18:28:33 - hlas.src.hlas.flow - INFO - RecFlow.ask_question: Generated question for slot=existing_cover, length=82
+2025-11-04 18:28:33 - hlas.src.hlas.flow - INFO - RecFlow.handle: Asked question for missing slot - slot=existing_cover, question_len=82
+2025-11-04 18:28:33 - hlas.src.hlas.session - INFO - Added history entry for session whatsapp_919655282324.
+2025-11-04 18:28:33 - hlas.src.hlas.session - INFO - Loaded session whatsapp_919655282324 from cache.
+2025-11-04 18:28:33 - hlas.src.hlas.session - INFO - Saved session state for whatsapp_919655282324 in Redis.
+2025-11-04 18:28:33 - hlas.src.hlas.utils.whatsapp_handler - INFO - Generated response for 919655282324: 82 characters
+2025-11-04 18:28:34,068 - httpx - INFO - HTTP Request: POST https://graph.facebook.com/v18.0/788312047688093/messages "HTTP/1.1 200 OK"
+2025-11-04 18:28:34 - hlas.src.hlas.utils.whatsapp_handler - INFO - Message sent successfully to 919655282324. Response: {'messaging_product': 'whatsapp', 'contacts': [{'input': '919655282324', 'wa_id': '919655282324'}], 'messages': [{'id': 'wamid.HBgMOTE5NjU1MjgyMzI0FQIAERgSNDZBMEY0RUI1RDdDQjkzNjhGAA=='}]}
+2025-11-04 18:28:34 - hlas.src.hlas.session - INFO - Loaded session whatsapp_919655282324 from cache.
+2025-11-04 18:28:35 - hlas.src.hlas.utils.whatsapp_handler - INFO - Received 'sent' status update for 919655282324. Ignoring.
+INFO:     173.252.79.2:0 - "POST /meta-whatsapp HTTP/1.1" 200 OK
+2025-11-04 18:28:35 - hlas.src.hlas.utils.whatsapp_handler - INFO - Received 'read' status update for 919655282324. Ignoring.
+INFO:     173.252.107.6:0 - "POST /meta-whatsapp HTTP/1.1" 200 OK
+INFO:     173.252.95.116:0 - "POST /meta-whatsapp HTTP/1.1" 200 OK
+2025-11-04 18:28:40 - hlas.src.hlas.session - INFO - Loaded session whatsapp_919655282324 from cache.
+2025-11-04 18:28:40 - hlas.src.hlas.utils.whatsapp_handler - INFO - Processing message from 919655282324: Yes...
+2025-11-04 18:28:40 - hlas.src.hlas.session - INFO - Loaded session whatsapp_919655282324 from cache.
+╭─────────────────────────────────────────────────────────────── Flow Execution ───────────────────────────────────────────────────────────────╮
+│                                                                                                                                              │
+│  Starting Flow Execution                                                                                                                     │
+│  Name: HlasFlow                                                                                                                              │
+│  ID: 73c328f7-49f5-49f1-a61a-d95839711b76                                                                                                    │
+│  Tool Args:                                                                                                                                  │
+│                                                                                                                                              │
+│                                                                                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+
+2025-11-04 18:28:40 - hlas.src.hlas.flow - INFO - HlasFlow.__init__: Initializing with RECFLOW_AVAILABLE=True
+2025-11-04 18:28:40 - hlas.src.hlas.flow - INFO - HlasFlow.__init__: Using cached config - agents=10, tasks=10
+2025-11-04 18:28:40,460 - crewai.flow.flow - INFO - Flow started with ID: 73c328f7-49f5-49f1-a61a-d95839711b76
+2025-11-04 18:28:40 - hlas.src.hlas.flow - INFO - HlasFlow.ingest: Starting flow - message_len=3, session_keys=['product', 'slots', 'recommended_tier', 'live_agent_status', 'session_id', 'history', 'created_at', 'last_active', 'recommendation_status', 'last_question']
+2025-11-04 18:28:40 - hlas.src.hlas.flow - INFO - HlasFlow.decide: Entry state - message='Yes', rec_status='in_progress', cmp_status='None', sum_status='None', product='Early'
+2025-11-04 18:28:40 - hlas.src.hlas.flow - INFO - HlasFlow.decide: Recommendation in progress, bypassing orchestrator to RecFlow
+2025-11-04 18:28:40 - hlas.src.hlas.flow - INFO - RecFlow.handle: Starting recommendation flow - message_len=3
+2025-11-04 18:28:40 - hlas.src.hlas.flow - INFO - RecFlow.handle: Product identification - current_product=Early, rec_status=in_progress, prev_prod_q=False
+2025-11-04 18:28:40 - hlas.src.hlas.flow - INFO - RecFlow.handle: Skipping product identification (cached product in session)
+2025-11-04 18:28:40 - hlas.src.hlas.flow - INFO - RecFlow.handle: Current recommendation status=in_progress
+2025-11-04 18:28:40 - hlas.src.hlas.flow - INFO - RecFlow.handle: Slot analysis - product=Early, current_slots=[], required_slots=['existing_cover', 'dependants'], user_wants_details=True
+2025-11-04 18:28:40 - hlas.src.hlas.flow - INFO - RecFlow.extract_slots: Starting extraction - product=Early, required_slots=2, last_question='None'
+2025-11-04 18:28:40 - hlas.src.hlas.flow - INFO - LLM Direct [slot_extractor.extract_slots]:
+[SYSTEM]
+You are Slot Extractor. You will receive in the context:
+- Product
+- Valid slots (comma-separated list)
+- Slot meta (JSON: type value|choice|yesno, plus options/range)
+- Last bot question (to disambiguate yes/no)
+
+Follow the Task Description rules strictly. Keep behavior minimal:
+- Only return slots that appear in Valid slots.
+- Use Last bot question to map yes/no replies.
+- Do not validate ranges or reject values using Slot meta.
+- If the message contains no slot information (e.g., just a product name), return empty strings for all slots and DO NOT set user_needs_explanation.
+- For country-related slots (destination, maid_country), ACCEPT country abbreviations as valid input (e.g., "PH"/"PHP" for Philippines, "US"/"USA" for United States, "UK" for United Kingdom, "SG"/"SGP" for Singapore, "MY" for Malaysia, "ID" for Indonesia). Extract abbreviations as-is without rejection.
+- IMPORTANT: Do NOT confuse "best coverage" or "best plan" phrases with slot values. These are general preference expressions, not slot-specific values. Only extract actual slot values that match the slot's expected format (e.g., "self"/"family" for coverage_scope, country names for destination).
+- Set user_needs_explanation when the user explicitly asks about a specific slot OR when they express uncertainty (e.g., "I don't know", "not sure", "idk", "dunno").
+- When user says "I don't know" or similar, treat it the same as "what does that mean?" - provide a brief explanation and guide them.
+
+Your goal is: Extract and update slot values for the current product using the provided context.
+
+Task Description: Extract and update slot values from the user's message using conversation context.
+The context WILL provide a product-specific list of valid slots under "Valid slots" and a JSON object under "Slot meta" describing each slot's type (value|choice|yesno) and any options.
+- Only return keys that appear in the provided "Valid slots" list.
+- Use "Last bot question" to disambiguate yes/no replies.
+- Do NOT validate ranges or reject values based on Slot meta; treat ranges/options as hints only. Always extract the raw value if you can identify it.
+- IMPORTANT: If the user message contains NO slot-related information (e.g., just a product name), return empty strings for all slots and DO NOT set user_needs_explanation.
+- Set user_needs_explanation if the user EXPLICITLY asks for an explanation about a specific slot (e.g., "what does that mean?", "explain destination") OR if the user says they don't know (e.g., "I don't know", "not sure", "idk", "dunno").
+- **Country Names**: For destination and maid_country slots, ACCEPT country abbreviations as valid input (e.g., "PH", "PHP" for Philippines, "US", "USA" for United States, "UK" for United Kingdom, "SG" for Singapore, "MY" for Malaysia, "ID" for Indonesia, etc.). Extract the abbreviation as-is; downstream validation will normalize it to the full country name.
+- **Plan Preference ONLY** (if plan_preference slot exists in Valid slots): Common phrases that indicate budget/coverage preferences:
+  * "no budget constraints", "money is no issue", "best coverage" → extract as "comprehensive" for plan_preference slot ONLY
+  * "cheapest", "budget option", "basic" → extract as "budget" for plan_preference slot ONLY
+  * DO NOT apply these mappings to other slots like coverage_scope, coverage_amount, etc.
+- If a value appears out of range or malformed, still extract it; downstream validation will handle corrections.
+- If the user asks for clarification about a specific slot OR says they don't know, set user_needs_explanation to that slot and provide a SHORT explanation (under 50 words) that ends with the right type of request:
+  * Yes/No slots → ask a clear (Yes/No) question
+  * Choice-based slots → ask the user to choose one of the listed options
+  * Value slots → ask for the specific value in the expected format/range (NEVER Yes/No)
+- When the user says "I don't know" or similar uncertainty phrases, provide a brief explanation of what the slot is for, then ask them to provide the information.
+Return only a single JSON object. No extra text.
+
+
+
+Output contract (JSON):
+{
+  "slot_name_1": "<extracted/updated value or empty string>",
+  "slot_name_2": "<extracted/updated value or empty string>",
+  "slot_name_3": "<extracted/updated value or empty string>",
+  "user_needs_explanation": "<slot_name if user asks for clarification about a slot or says they don't know, otherwise empty string>",
+  "explanation": "<short explanation (under 50 words) that ends with a slot-appropriate request if user_needs_explanation is not empty; otherwise empty>"
+}
+
+[USER]
+[Context]
+Product: Early
+User message: Yes
+Last bot question: None
+Valid slots: existing_cover, dependants
+Slot meta (JSON): {"existing_cover": {"type": "yesno"}, "dependants": {"type": "yesno"}}
+
+Slots to extract/update (focus on these only):
+- existing_cover: Whether the user already has CI insurance that pays a lump sum (yes/no) (current: not filled)
+- dependants: Whether family members rely on the user's income or care (yes/no) (current: not filled)
+18:28:40 - LiteLLM:INFO: utils.py:3258 -
+LiteLLM completion() model= gpt-4.1-mini; provider = azure
+2025-11-04 18:28:40,464 - LiteLLM - INFO -
+LiteLLM completion() model= gpt-4.1-mini; provider = azure
+2025-11-04 18:28:41,956 - httpx - INFO - HTTP Request: POST https://hlasdemoapillm.openai.azure.com/openai/deployments/gpt-4.1-mini/chat/completions?api-version=2024-12-01-preview "HTTP/1.1 200 OK"
+18:28:41 - LiteLLM:INFO: utils.py:1260 - Wrapper: Completed Call, calling success_handler
+2025-11-04 18:28:41,957 - LiteLLM - INFO - Wrapper: Completed Call, calling success_handler
+2025-11-04 18:28:41 - hlas.src.hlas.flow - INFO - LLM API call successful [slot_extractor.extract_slots]
+2025-11-04 18:28:41 - hlas.src.hlas.flow - INFO - LLM Direct [slot_extractor.extract_slots]: Output - {"existing_cover": "", "dependants": "", "user_needs_explanation": "", "explanation": ""}
+2025-11-04 18:28:41 - hlas.src.hlas.flow - INFO - RecFlow.extract_slots: API output - keys=['existing_cover', 'dependants', 'user_needs_explanation', 'explanation'], user_needs_explanation=
+2025-11-04 18:28:41 - hlas.src.hlas.flow - INFO - RecFlow.extract_slots: Completed extraction - extracted_slots=[]
+2025-11-04 18:28:41 - hlas.src.hlas.flow - INFO - RecFlow.handle: Updated session slots - count=0, valid_slots=[]
+2025-11-04 18:28:41 - hlas.src.hlas.flow - INFO - RecFlow.handle: Missing slots detected - missing=['existing_cover', 'dependants'], asking_for=existing_cover
+2025-11-04 18:28:41 - hlas.src.hlas.flow - INFO - RecFlow.ask_question: Generating custom question for slot=existing_cover, user_wants_details=True
+2025-11-04 18:28:41 - hlas.src.hlas.flow - INFO - LLM Direct [question_asker.ask_question]:
+[SYSTEM]
+You are Insurance Question Generator. You will receive the product, the missing slot, and slot metadata (type and options) in the context.
+Ask exactly ONE short question (under 25 words), matching the slot type:
+- Value: Ask for the specific value (NEVER Yes/No)
+- Choice: Ask the user to choose between the listed options
+- Yes/No: Ask a clear Yes/No question
+
+Your goal is: Generate a single, clear, and concise question to collect the missing slot information.
+
+Task Description: Generate a clear, user-friendly question to collect missing slot information for insurance recommendations.
+
+
+
+Output contract (JSON):
+{ "question": "<clear, concise question for the missing slot>" }
+
+[USER]
+[Context]
+Product: Early
+Missing slot: existing_cover
+Slot type: yesno
+Options:
+Slot description: Whether the user already has CI insurance that pays a lump sum (yes/no)
+Current slots: {}
+User wants detailed explanations: True
+18:28:41 - LiteLLM:INFO: utils.py:3258 -
+LiteLLM completion() model= gpt-4.1-mini; provider = azure
+2025-11-04 18:28:41,962 - LiteLLM - INFO -
+LiteLLM completion() model= gpt-4.1-mini; provider = azure
+2025-11-04 18:28:42,642 - httpx - INFO - HTTP Request: POST https://hlasdemoapillm.openai.azure.com/openai/deployments/gpt-4.1-mini/chat/completions?api-version=2024-12-01-preview "HTTP/1.1 200 OK"
+18:28:42 - LiteLLM:INFO: utils.py:1260 - Wrapper: Completed Call, calling success_handler
+2025-11-04 18:28:42,644 - LiteLLM - INFO - Wrapper: Completed Call, calling success_handler
+2025-11-04 18:28:42 - hlas.src.hlas.flow - INFO - LLM API call successful [question_asker.ask_question]
+2025-11-04 18:28:42 - hlas.src.hlas.flow - INFO - LLM Direct [question_asker.ask_question]: Output - {"question": "Do you currently have critical illness insurance that provides a lump sum payment?"}
+2025-11-04 18:28:42 - hlas.src.hlas.flow - INFO - RecFlow.ask_question: API output - has_question=True, keys=['question']
+2025-11-04 18:28:42 - hlas.src.hlas.flow - INFO - RecFlow.ask_question: Generated question for slot=existing_cover, length=82
+2025-11-04 18:28:42 - hlas.src.hlas.flow - INFO - RecFlow.handle: Asked question for missing slot - slot=existing_cover, question_len=82
+2025-11-04 18:28:42 - hlas.src.hlas.session - INFO - Added history entry for session whatsapp_919655282324.
+2025-11-04 18:28:42 - hlas.src.hlas.session - INFO - Loaded session whatsapp_919655282324 from cache.
+2025-11-04 18:28:42 - hlas.src.hlas.session - INFO - Saved session state for whatsapp_919655282324 in Redis.
+2025-11-04 18:28:42 - hlas.src.hlas.utils.whatsapp_handler - INFO - Generated response for 919655282324: 82 characters
+2025-11-04 18:28:43,204 - httpx - INFO - HTTP Request: POST https://graph.facebook.com/v18.0/788312047688093/messages "HTTP/1.1 200 OK"
+2025-11-04 18:28:43 - hlas.src.hlas.utils.whatsapp_handler - INFO - Message sent successfully to 919655282324. Response: {'messaging_product': 'whatsapp', 'contacts': [{'input': '919655282324', 'wa_id': '919655282324'}], 'messages': [{'id': 'wamid.HBgMOTE5NjU1MjgyMzI0FQIAERgSNEEwNkNCNkM2NzkyMDQ2NUMzAA=='}]}
+2025-11-04 18:28:43 - hlas.src.hlas.session - INFO - Loaded session whatsapp_919655282324 from cache.
+2025-11-04 18:28:44 - hlas.src.hlas.utils.whatsapp_handler - INFO - Received 'sent' status update for 919655282324. Ignoring.
+INFO:     173.252.79.29:0 - "POST /meta-whatsapp HTTP/1.1" 200 OK
+2025-11-04 18:28:44 - hlas.src.hlas.utils.whatsapp_handler - INFO - Received 'read' status update for 919655282324. Ignoring.
+INFO:     173.252.95.3:0 - "POST /meta-whatsapp HTTP/1.1" 200 OK
